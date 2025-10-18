@@ -1,73 +1,128 @@
-# React + TypeScript + Vite
+# testPuntoredFrontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend para el proyecto **PuntoRed**, desarrollado con **React**, **TypeScript** y **Vite**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📦 Descripción
 
-## React Compiler
+Este proyecto representa la interfaz de usuario para la plataforma de recargas **PuntoRed**. Está construido usando **Vite** como bundler, **React** para la capa de componentes y **TypeScript** para el tipado estático.  
+El objetivo es proveer una interfaz moderna, eficiente y fácilmente escalable para la gestión de recargas y servicios asociados.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 Instalación y ejecución
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 1️⃣ Clonar el repositorio
+
+```bash
+git clone https://github.com/sams0ft/testPuntoredFrontend.git
+cd testPuntoredFrontend
+```
+
+### 2️⃣ Instalar dependencias
+
+```bash
+npm install
+# o con pnpm
+pnpm install
+```
+
+### 3️⃣ Ejecutar el servidor de desarrollo
+
+```bash
+npm run dev
+```
+
+### 4️⃣ Generar build de producción
+
+```bash
+npm run build
+```
+
+### 5️⃣ Visualizar el build
+
+```bash
+npm run preview
+```
+
+
+
+## 🛠️ Tecnologías utilizadas
+
+- **React 18+**
+- **TypeScript**
+- **Vite**
+- **ESLint**
+- **Axios** (para peticiones HTTP)
+- **TailwindCSS** (para estilos utilitarios, si está configurado)
+- **React Router** (para navegación)
+
+---
+
+## ⚙️ Scripts disponibles
+
+| Comando | Descripción |
+|----------|--------------|
+| `npm run dev` | Inicia el entorno de desarrollo |
+| `npm run build` | Genera el build de producción |
+| `npm run preview` | Previsualiza el build |
+| `npm run lint` | Ejecuta el linter para verificar errores de código |
+
+---
+
+## 📄 Configuración de ESLint
+
+El proyecto incluye reglas base para mantener un estilo consistente y evitar errores comunes en TypeScript y React.
+
+Ejemplo de configuración:
 
 ```js
+import reactX from 'eslint-plugin-react-x';
+import reactDom from 'eslint-plugin-react-dom';
+
 export default defineConfig([
-  globalIgnores(['dist']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
       tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
     ],
     languageOptions: {
       parserOptions: {
         project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
       },
-      // other options...
     },
   },
-])
+]);
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🧠 Buenas prácticas
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Usa **tipos estrictos** de TypeScript.  
+- Crea componentes pequeños y reutilizables.  
+- Separa la lógica de negocio en `services/`.  
+- Maneja correctamente errores y estados de carga.  
+- Define variables de entorno para URLs del backend (`.env`).  
+
+---
+
+## 🧷 Licencia
+
+Este proyecto está bajo la licencia **MIT**.
+
+```text
+MIT License
+Copyright (c) 2025
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files...
 ```
+
+---
+
+## 👨‍💻 Autor
+
+Desarrollado por **Santiago Arias Mosquera**  
+📧 Contacto: [sams0ft](https://github.com/sams0ft)
+
